@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fruchizar o Fruchi?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Playfair Display', serif;
+      background: linear-gradient(to bottom right, #2c2c2c, #1a1a1a);
+      color: #fff;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      user-select: none;
+    }
+
+    #text {
+      font-size: 3em;
+      padding: 30px 50px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid #fff;
+      border-radius: 20px;
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.3s ease;
+      z-index: 10;
+    }
+
+    #text:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    #text:active {
+      transform: scale(0.98);
+    }
+
+    #counter {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 1.2em;
+      background: rgba(0,0,0,0.6);
+      padding: 10px 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px #000;
+      display: none;
+      z-index: 2;
+    }
+
+    #credit {
+      position: absolute;
+      bottom: 10px;
+      left: 10px;
+      font-size: 0.9em;
+      color: #aaa;
+      z-index: 2;
+    }
+
+    #easteregg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 2em;
+      background: rgba(255, 0, 0, 0.95);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 30px #ff0000;
+      display: none;
+      text-align: center;
+      color: #fff;
+      z-index: 999;
+      pointer-events: none;
+    }
+
+    .flash {
+      animation: flash 0.2s;
+    }
+
+    .scare {
+      animation: scareFlash 0.3s;
+    }
+
+    @keyframes flash {
+      0% { background-color: #fff; }
+      100% { background-color: inherit; }
+    }
+
+    @keyframes scareFlash {
+      0% { background-color: red; }
+      100% { background-color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div id="text" onclick="handleClick()">fruchizar o fruchi?</div>
+  <div id="counter">Cliques: 0</div>
+  <div id="easteregg"></div>
+  <div id="credit">feito por: fruchifera</div>
+
+  <!-- Áudios -->
+  <audio id="calmAudio" loop autoplay>
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_1b6c3b6e2e.mp3?filename=relaxing-ambient-117397.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="scareAudio">
+    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8c4b3e2c2e.mp3?filename=epic-dark-trailer-117398.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let clicks = 0;
+    const calmAudio = document.getElementById('calmAudio');
+    const scareAudio = document.getElementById('scareAudio');
+    calmAudio.volume = 0.2;
+    scareAudio.volume = 1.0;
+
+    const easterEggs = [
+      "👁️ Fruchi está te observando...",
+      "💀 Você clicou no código proibido!",
+      "🩸 Fruchi está atrás de você...",
+      "🔪 Não era pra clicar tanto...",
+      "👻 Você acordou o Fruchi.",
+      "🕷️ Fruchi está no teto.",
+      "🧠 Fruchi entrou na sua mente.",
+      "📵 Fruchi desligou sua conexão.",
+      "🫣 Fruchi está no seu reflexo.",
+      "🕯️ Você invocou o Fruchiverso."
+    ];
+
+    function handleClick() {
+      clicks++;
+
+      document.body.classList.add('flash');
+      setTimeout(() => {
+        document.body.classList.remove('flash');
+      }, 200);
+
+      const counter = document.getElementById('counter');
+      counter.style.display = 'block';
+      counter.textContent = `Cliques: ${clicks}`;
+
+      if (Math.random() < 0.05) {
+        const egg = easterEggs[Math.floor(Math.random() * easterEggs.length)];
+        const eggBox = document.getElementById('easteregg');
+        eggBox.textContent = egg;
+        eggBox.style.display = 'block';
+        document.body.classList.add('scare');
+
+        // Troca de música
+        calmAudio.pause();
+        scareAudio.currentTime = 0;
+        scareAudio.play();
+
+        setTimeout(() => {
+          eggBox.style.display = 'none';
+          document.body.classList.remove('scare');
+          scareAudio.pause();
+          calmAudio.play();
+        }, 1500); // mensagem some rápido
+      }
+    }
+  </script>
+</body>
+</html>
